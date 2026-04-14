@@ -1,0 +1,114 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+class Data {
+private:
+    int dia;
+    int mes;
+    int ano;
+
+public:
+    Data() {
+        dia = 1;
+        mes = 1;
+        ano = 2000;
+    }
+
+    Data(int d, int m, int a) {
+        dia = d;
+        mes = m;
+        ano = a;
+    }
+
+    int getDia() { return dia; }
+    int getMes() { return mes; }
+    int getAno() { return ano; }
+
+    void setDia(int d) { dia = d; }
+    void setMes(int m) { mes = m; }
+    void setAno(int a) { ano = a; }
+};
+
+class Contato {
+private:
+    string email;
+    string nome;
+    string telefone;
+    Data dtnasc;
+
+public:
+    Contato() {
+        email = "";
+        nome = "";
+        telefone = "";
+        dtnasc = Data();
+    }
+
+    Contato(string e, string n, string t, Data d) {
+        email = e;
+        nome = n;
+        telefone = t;
+        dtnasc = d;
+    }
+
+    string getEmail() { return email; }
+    string getNome() { return nome; }
+    string getTelefone() { return telefone; }
+    Data getDataNasc() { return dtnasc; }
+
+    void setEmail(string e) { email = e; }
+    void setNome(string n) { nome = n; }
+    void setTelefone(string t) { telefone = t; }
+    void setDataNasc(Data d) { dtnasc = d; }
+
+    int idade() {
+        int anoAtual = 2026;
+        return anoAtual - dtnasc.getAno();
+    }
+};
+
+int main() {
+    Contato contatos[5];
+
+    for (int i = 0; i < 5; i++) {
+        string nome, email, telefone;
+        int dia, mes, ano;
+
+        cout << "\nCadastro do contato " << i + 1 << endl;
+
+        cout << "Nome: ";
+        cin >> nome;
+
+        cout << "Email: ";
+        cin >> email;
+
+        cout << "Telefone: ";
+        cin >> telefone;
+
+        cout << "Dia de nascimento: ";
+        cin >> dia;
+
+        cout << "Mes de nascimento: ";
+        cin >> mes;
+
+        cout << "Ano de nascimento: ";
+        cin >> ano;
+
+        Data d(dia, mes, ano);
+        contatos[i] = Contato(email, nome, telefone, d);
+    }
+
+    cout << "\n===== LISTA DE CONTATOS =====\n";
+
+    for (int i = 0; i < 5; i++) {
+        cout << "\nContato " << i + 1 << endl;
+        cout << "Nome: " << contatos[i].getNome() << endl;
+        cout << "Email: " << contatos[i].getEmail() << endl;
+        cout << "Telefone: " << contatos[i].getTelefone() << endl;
+        cout << "Idade: " << contatos[i].idade() << " anos" << endl;
+    }
+
+    return 0;
+}
